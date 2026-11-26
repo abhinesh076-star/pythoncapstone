@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% block title %}Calendar · SpendWise{% endblock %}
+{% block head %}<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.css">{% endblock %}
+{% block content %}<div class="page-heading"><div><div class="eyebrow">ACTIVITY BY DATE</div><h1>Money calendar</h1><p>Income events are green; expenses are coral.</p></div></div><section class="panel calendar-panel"><div id="spend-calendar"></div></section><div class="calendar-legend"><span><i class="legend-dot income-dot"></i> Income</span><span><i class="legend-dot expense-dot"></i> Expense</span></div>
+<div class="modal-backdrop" id="event-modal" hidden><div class="event-modal"><button class="modal-close" id="close-event-modal" aria-label="Close">×</button><span class="eyebrow">TRANSACTION DETAILS</span><h2 id="event-title"></h2><p id="event-date"></p><div id="event-description" class="muted"></div><div id="event-payment" class="category-pill"></div></div></div>{% endblock %}
+{% block scripts %}<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.15/index.global.min.js"></script><script src="{{ url_for('static', filename='js/calendar.js') }}"></script>{% endblock %}

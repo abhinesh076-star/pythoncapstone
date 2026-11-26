@@ -1,0 +1,3 @@
+{% extends 'base.html' %}
+{% block title %}Not found · SpendWise{% endblock %}
+{% block content %}<div class="panel empty-state error-state"><span class="empty-icon"><i class="fa-solid fa-lock"></i></span><strong>We couldn't find that record</strong><span>It may not exist, or it may belong to another account.</span><a class="btn btn-secondary" href="{{ url_for('dashboard.home') }}">Back to overview</a></div>{% endblock %}

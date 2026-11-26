@@ -1,0 +1,11 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+instance/
+.pytest_cache/
+expenses.csv
+charts/*.png
+/cse103-lab-LAB3/
+/expensetracker/

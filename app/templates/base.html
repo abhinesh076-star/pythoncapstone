@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}SpendWise{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+{% if current_user.is_authenticated %}
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="{{ url_for('dashboard.home') }}"><span class="brand-mark"><i class="fa-solid fa-wallet"></i></span><span>Spend<span class="brand-accent">Wise</span><small>PERSONAL FINANCE</small></span></a>
+    <div class="nav-caption">WORKSPACE</div>
+    <nav class="side-nav">
+      <a href="{{ url_for('dashboard.home') }}" class="{{ 'active' if request.endpoint == 'dashboard.home' else '' }}"><i class="fa-solid fa-house"></i> Overview</a>
+      <a href="{{ url_for('transactions.index') }}" class="{{ 'active' if request.blueprint == 'transactions' else '' }}"><i class="fa-solid fa-arrow-right-arrow-left"></i> Transactions</a>
+      <a href="{{ url_for('budgets.index') }}" class="{{ 'active' if request.blueprint == 'budgets' else '' }}"><i class="fa-solid fa-chart-pie"></i> Budgets</a>
+      <a href="{{ url_for('goals.index') }}" class="{{ 'active' if request.blueprint == 'goals' else '' }}"><i class="fa-solid fa-bullseye"></i> Savings goals</a>
+      <a href="{{ url_for('analytics.page') }}" class="{{ 'active' if request.endpoint == 'analytics.page' else '' }}"><i class="fa-solid fa-chart-column"></i> Analytics</a>
+      <a href="{{ url_for('calendar.page') }}" class="{{ 'active' if request.endpoint == 'calendar.page' else '' }}"><i class="fa-regular fa-calendar"></i> Calendar</a>
+    </nav>
+    <div class="sidebar-bottom"><div class="local-note"><i class="fa-solid fa-shield-halved"></i><span>Your finances stay in your local database.</span></div></div>
+  </aside>
+  <main class="main-area">
+    <header class="topbar">
+      <button class="icon-button mobile-menu" id="menu-toggle" aria-label="Toggle navigation"><i class="fa-solid fa-bars"></i></button>
+      <div class="topbar-context"><span class="topbar-kicker">YOUR MONEY, IN FOCUS</span><span class="topbar-date">{{ now_date.strftime('%A, %d %B %Y') if now_date is defined else '' }}</span></div>
+      <div class="topbar-actions">
+        <button class="icon-button" id="theme-toggle" aria-label="Toggle dark mode"><i class="fa-regular fa-moon"></i></button>
+        <div class="user-chip"><span class="avatar">{{ current_user.name[:1]|upper }}</span><span class="user-name">{{ current_user.name }}</span></div>
+        <form action="{{ url_for('auth.logout') }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button class="icon-button" title="Sign out"><i class="fa-solid fa-arrow-right-from-bracket"></i></button></form>
+      </div>
+    </header>
+    <section class="page-content">
+      {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-stack">{% for category, message in messages %}<div class="flash flash-{{ category }}"><i class="fa-solid {{ 'fa-circle-check' if category == 'success' else 'fa-circle-exclamation' }}"></i>{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+      {% block content %}{% endblock %}
+    </section>
+  </main>
+</div>
+{% else %}
+<main class="auth-shell">
+  <div class="auth-brand"><a class="brand" href="{{ url_for('auth.login') }}"><span class="brand-mark"><i class="fa-solid fa-wallet"></i></span><span>Spend<span class="brand-accent">Wise</span><small>PERSONAL FINANCE</small></span></a></div>
+  {% with messages = get_flashed_messages(with_categories=true) %}{% if messages %}<div class="flash-stack auth-flashes">{% for category, message in messages %}<div class="flash flash-{{ category }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% endwith %}
+  {% block auth_content %}{% endblock %}
+</main>
+{% endif %}
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

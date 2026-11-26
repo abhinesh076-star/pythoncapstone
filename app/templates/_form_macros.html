@@ -1,0 +1,7 @@
+{% macro field(field, placeholder='') %}
+<div class="form-field">
+  {{ field.label }}
+  {% if field.type == 'SelectField' %}{{ field(class_='input-control') }}{% else %}{{ field(class_='input-control', placeholder=placeholder) }}{% endif %}
+  {% for error in field.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+</div>
+{% endmacro %}

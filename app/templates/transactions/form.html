@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% from '_form_macros.html' import field %}
+{% block title %}{{ page_title }} · SpendWise{% endblock %}
+{% block content %}
+<div class="page-heading"><div><div class="eyebrow">TRANSACTION MANAGEMENT</div><h1>{{ page_title }}</h1><p>Enter the details below. Amounts are stored precisely to two decimal places.</p></div><a class="btn btn-ghost" href="{{ url_for('transactions.index') }}"><i class="fa-solid fa-arrow-left"></i> Back</a></div>
+<section class="panel form-panel"><form method="post" class="form-grid">{{ form.hidden_tag() }}{{ field(form.type) }}{{ field(form.amount, '0.00') }}{{ field(form.category) }}{{ field(form.payment_method) }}{{ field(form.date) }}<div class="form-field span-2">{{ form.description.label }}{{ form.description(class_='input-control', placeholder='What was this transaction for?') }}{% for error in form.description.errors %}<span class="field-error">{{ error }}</span>{% endfor %}</div><div class="form-actions span-2">{{ form.submit(class_='btn btn-primary') }}</div></form></section>
+{% endblock %}
