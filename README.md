@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SpendWise — Personal Expense Tracker
 
 ## Project description
@@ -181,3 +182,6 @@ The tests create a temporary database and cover registration, login, invalid log
 - Support import of a chosen legacy CSV after a user reviews its rows.
 - Add recurring transactions, configurable currency, and downloadable monthly summaries.
 - Serve the front-end libraries locally for offline use.
+=======
+# pythoncapstone
+>>>>>>> f9bbfb71269b6f70b21d61c1322ae28bff3a6df5
